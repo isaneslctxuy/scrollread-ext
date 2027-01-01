@@ -1,0 +1,204 @@
+/* ============================================================================
+ * Guofeng Five-Color v2.5 — Song Woodblock Structures, Garden Windows & Motion
+ * Depends on: tokens.css
+ * ============================================================================ */
+
+/* 1. 宋版文武边栏（外 1.5px 武线 + 内 0.75px 文线，零重阴影） */
+.gf-song-frame {
+  position: relative;
+  background-color: var(--gf-paper, #FBF9F4);
+  border: 1.5px solid rgba(26, 28, 26, 0.24);
+  border-radius: 2px;
+  outline: 0.75px solid rgba(26, 28, 26, 0.11);
+  outline-offset: -5px;
+}
+
+.gf-song-frame-surface {
+  position: relative;
+  background-color: var(--gf-surface, #F4F1EB);
+  border: 1.5px solid rgba(26, 28, 26, 0.20);
+  border-radius: 2px;
+  outline: 0.75px solid rgba(26, 28, 26, 0.09);
+  outline-offset: -5px;
+}
+
+.gf-song-page {
+  padding-top: 32px;
+  padding-bottom: 44px;
+  padding-inline: 32px;
+}
+
+/* 2. 宋版「版心 · 象鼻 · 鱼尾」视觉中轴 */
+.gf-banxin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 28px;
+  flex-shrink: 0;
+  color: var(--gf-ink-soft, #4A504C);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  user-select: none;
+}
+
+.gf-banxin-trunk {
+  width: 1px;
+  flex: 1;
+  min-height: 24px;
+  background: rgba(26, 28, 26, 0.20);
+}
+
+.gf-banxin-fishtail {
+  width: 12px;
+  height: 8px;
+  margin: 6px 0;
+  color: var(--gf-accent, #823B2A);
+  opacity: 0.82;
+}
+
+.gf-banxin-label {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  padding: 8px 0;
+  line-height: 1;
+}
+
+/* 3. 竖排短题跋（仅限短句、卷次、节气注） */
+.gf-vertical-epigraph {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.75;
+  letter-spacing: 0.16em;
+  color: var(--gf-ink-soft, #4A504C);
+}
+
+/* 4. 一朱一白传统印章礼制 */
+.gf-seal-baiwen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: var(--gf-seal, #823B2A);
+  color: var(--gf-paper, #FBF9F4);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  padding: 4px 8px;
+  border-radius: 2px;
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 1px rgba(251, 249, 244, 0.28);
+}
+
+.gf-seal-zhuwen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--gf-seal, #823B2A);
+  border: 1.5px solid var(--gf-seal, #823B2A);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  padding: 3px 7px;
+  border-radius: 2px;
+  line-height: 1.2;
+}
+
+.gf-seal-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  padding: 6px 4px;
+  letter-spacing: 0.14em;
+}
+
+/* 5. 极简 1px 分隔线与书角细线 */
+.gf-divider-hairline {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(26, 28, 26, 0.16) 14%,
+    rgba(26, 28, 26, 0.16) 86%,
+    transparent 100%
+  );
+  margin: 24px 0;
+}
+
+.gf-corner-brackets {
+  position: relative;
+}
+
+.gf-corner-brackets::before,
+.gf-corner-brackets::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: var(--gf-accent, #2B463C);
+  border-style: solid;
+  opacity: 0.65;
+}
+
+.gf-corner-brackets::before {
+  top: 8px;
+  left: 8px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.gf-corner-brackets::after {
+  bottom: 8px;
+  right: 8px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+/* 6. 苏州园林花窗借景容器 */
+.gf-window-moon {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(26, 28, 26, 0.30);
+  box-shadow: inset 0 0 0 5px var(--gf-paper, #FBF9F4), inset 0 0 0 6px rgba(194, 160, 102, 0.45);
+}
+
+.gf-ink-vignette {
+  box-shadow: inset 0 0 56px rgba(26, 28, 26, 0.05);
+}
+
+/* 7. 东方缓起轻收微动效 */
+@keyframes gfInkReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gfSealPress {
+  0% { opacity: 0; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.gf-ink-reveal {
+  animation: gfInkReveal 420ms var(--ease-ink, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.gf-seal-press {
+  animation: gfSealPress 280ms var(--ease-ink, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-ink-reveal,
+  .gf-seal-press {
+    animation: none !important;
+    transition: none !important;
+  }
+}
