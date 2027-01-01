@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卷帙 · ScrollRead — 宣纸书卷阅读器、Obsidian 导出与 3:4 书摘卡工坊</title>
+  <link rel="stylesheet" href="./design-system/tokens.css" />
+  <link rel="stylesheet" href="./design-system/ornaments.css" />
+  <style>
+    .shell { max-width: 1320px; margin: 0 auto; padding: 20px 28px 36px; min-height: 100vh; display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 2; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border-hairline); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+    .brand-sub { font-size: 12px; color: var(--gf-ink-soft); }
+    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) 28px minmax(360px, 0.85fr); gap: 24px; padding: 26px; align-items: start; }
+    .reader-paper { min-width: 0; }
+    .reader-paper h1 { font-family: var(--font-display); font-size: 28px; line-height: 1.35; margin: 0 0 10px; }
+    .meta-strip { font-size: 12.5px; color: var(--gf-ink-soft); padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border-hairline); }
+    .article-body { font-size: 15.5px; line-height: 1.88; color: var(--gf-ink); }
+    .article-body p { margin: 0 0 16px; cursor: pointer; padding: 4px 6px; border-radius: 3px; transition: background-color 160ms var(--ease-ink); }
+    .article-body p:hover { background: var(--gf-accent-soft); }
+    .article-body p.picked { background: var(--gf-accent-soft); border-left: 3px solid var(--gf-accent); padding-left: 12px; }
+    .article-body blockquote { margin: 16px 0; padding: 12px 16px; background: var(--gf-surface); border-left: 3px solid var(--gf-accent); color: var(--gf-ink-soft); }
+    .studio-col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+    .theme-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .tp { height: 30px; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--gf-surface); color: var(--gf-ink-soft); font-size: 12px; cursor: pointer; }
+    .tp.active { background: var(--gf-accent); border-color: var(--gf-accent); color: var(--gf-paper); font-weight: 600; }
+    .card-preview { background: var(--gf-surface); border: 1px solid var(--border-hairline); border-radius: 4px; padding: 16px; display: flex; justify-content: center; }
+    .card-preview svg { max-width: 100%; max-height: 500px; width: auto; height: auto; box-shadow: var(--shadow-float); }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row .gf-btn { height: 34px; font-size: 12.5px; }
+    @media (max-width: 980px) {
+      .topbar { flex-direction: column; align-items: flex-start; }
+      .grid { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+      .gf-banxin { display: none; }
+    }
+  </style>
+</head>
+<body class="gf-page" data-gf-theme="moyun">
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="gf-seal-baiwen">卷帙</span>
+        <div>
+          <div class="brand-title">卷帙 · ScrollRead</div>
+          <div class="brand-sub" id="solarSub">Chrome / Edge 书卷级宣纸阅读器 · 一键导出 Obsidian &amp; 3:4 水墨书摘卡</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="gf-btn gf-btn--ghost" id="btnExportMd" type="button">导出 Obsidian (.md)</button>
+        <a class="gf-btn gf-btn--primary" href="https://www.creem.io/product/prod_1S1ychIhkXkXJ7JVIrahuX" target="_blank" rel="noopener">解锁 Pro · $15</a>
+      </div>
+    </header>
+
+    <main class="grid gf-song-frame">
+      <section class="reader-paper">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <span class="gf-tag">点击任意段落即可设为朱砂书摘</span>
+          <span class="gf-seal-zhuwen" id="termSeal">冬至</span>
+        </div>
+        <h1 id="artTitle">冷静复利：为什么克制的工具比喧嚣的平台活得更久</h1>
+        <div class="meta-strip gf-num" id="artMeta">crismon.studio · 约 3 分钟精读 · 宣纸 1.88 黄金行距</div>
+        <div class="article-body" id="artBody"></div>
+      </section>
+
+      <aside class="gf-banxin" aria-hidden="true">
+        <span class="gf-banxin-trunk"></span>
+        <span id="ft1"></span>
+        <span class="gf-banxin-label">卷帙摘录</span>
+        <span id="ft2"></span>
+        <span class="gf-banxin-trunk"></span>
+      </aside>
+
+      <aside class="studio-col">
+        <div class="theme-pills">
+          <button class="tp active" data-t="moyun" type="button">墨韵</button>
+          <button class="tp" data-t="qinglv" type="button">青绿</button>
+          <button class="tp" data-t="dunhuang" type="button">敦煌</button>
+          <button class="tp" data-t="qingci" type="button">青瓷</button>
+        </div>
+        <input class="gf-input" id="noteInput" type="text" value="真正能穿周期的器物，都有留白与边界。" placeholder="添加一行朱砂眉批（可选）..." />
+        <div class="card-preview" id="cardHost"></div>
+        <div class="btn-row">
+          <button class="gf-btn gf-btn--primary" id="btnDlSvg" type="button">下载 3:4 书摘卡 (SVG)</button>
+          <button class="gf-btn gf-btn--ghost" id="btnDlPng" type="button">导出 4K 书摘图 (PNG)</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module">
+    import { getCurrentSolarTerm } from './design-system/solar-terms.js';
+    import { fishtailSvg } from './design-system/svg-motifs.js';
+    import { extractFromHtmlString } from './engine/extractor.js';
+    import { buildObsidianMarkdown } from './engine/markdownExporter.js';
+    import { renderQuoteCardSvg } from './engine/quoteCard.js';
+
+    const SAMPLE_HTML = `
+      <article>
+        <h1>冷静复利：为什么克制的工具比喧嚣的平台活得更久</h1>
+        <p>过去十年里，无数试图把用户锁进云端订阅生态的阅读器先后关闭或变得臃肿不堪，而那些把文件安静留在本地、只在排版与专注上多花十分心思的小器物，却一直留在重度读者的工具栏里。</p>
+        <blockquote>真正高级的界面从不喧哗。宣纸底色与 1.88 倍行距不是装饰，而是为了替眼睛省下每天三小时的视觉摩擦。</blockquote>
+        <p>当一篇文章剥离掉侧边栏弹窗、追踪脚本与高饱和广告后，留下的只有作者的骨架、论据与停顿。好的阅读工具应当像一张温润的书案，让你把注意力还给文字本身。</p>
+        <p>读完一篇长文最可惜的不是忘记细节，而是找不到当初划下的那一句判断。把摘录连同出处与一行眉批，直接落成一份干净的 Obsidian Markdown 或 3:4 宋版书摘卡，知识才算真正入了仓。</p>
+      </article>
+    `;
+
+    const term = getCurrentSolarTerm();
+    const article = extractFromHtmlString(SAMPLE_HTML, { url: 'https://crismon.studio/essays/calm-compounding' });
+    let themeId = 'moyun';
+    let selectedQuote = article.blocks[1]?.text || article.blocks[0]?.text;
+    let lastSvg = '';
+
+    document.getElementById('ft1').innerHTML = fishtailSvg();
+    document.getElementById('ft2').innerHTML = fishtailSvg();
+    document.getElementById('termSeal').textContent = term.name;
+    document.getElementById('solarSub').textContent = `${term.name} · ${term.phenology} · Chrome / Edge 宣纸阅读与书摘插件`;
+    document.getElementById('artTitle').textContent = article.title;
+    document.getElementById('artMeta').textContent = `crismon.studio · ${article.stats.totalUnits} 字 · 约 ${article.stats.minutes} 分钟精读 · 宣纸 1.88 黄金行距`;
+
+    const bodyEl = document.getElementById('artBody');
+    article.blocks.forEach((b, idx) => {
+      if (b.tag === 'h1') return;
+      const el = document.createElement(b.tag === 'blockquote' ? 'blockquote' : 'p');
+      el.textContent = b.text;
+      if (b.text === selectedQuote) el.classList.add('picked');
+      el.onclick = () => {
+        selectedQuote = b.text;
+        bodyEl.querySelectorAll('.picked').forEach((x) => x.classList.remove('picked'));
+        el.classList.add('picked');
+        drawCard();
+      };
+      bodyEl.appendChild(el);
+    });
+
+    function drawCard() {
+      lastSvg = renderQuoteCardSvg({
+        quote: selectedQuote,
+        note: document.getElementById('noteInput').value.trim(),
+        articleTitle: article.title,
+        sourceDomain: 'crismon.studio',
+        term,
+        themeId,
+        isPro: true,
+      });
+      document.getElementById('cardHost').innerHTML = lastSvg;
+    }
+
+    document.querySelectorAll('.tp').forEach((btn) => {
+      btn.onclick = () => {
+        themeId = btn.dataset.t;
+        document.body.dataset.gfTheme = themeId;
+        document.querySelectorAll('.tp').forEach((x) => x.classList.toggle('active', x.dataset.t === themeId));
+        drawCard();
+      };
+    });
+    document.getElementById('noteInput').addEventListener('input', drawCard);
+
+    function dl(blob, name) {
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u; a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(u), 1000);
+    }
+
+    document.getElementById('btnDlSvg').onclick = () => dl(new Blob([lastSvg], { type: 'image/svg+xml;charset=utf-8' }), 'scrollread-quote-card.svg');
+    document.getElementById('btnDlPng').onclick = () => {
+      const img = new Image();
+      const u = URL.createObjectURL(new Blob([lastSvg], { type: 'image/svg+xml;charset=utf-8' }));
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 2700; c.height = 3600;
+        c.getContext('2d').drawImage(img, 0, 0, 2700, 3600);
+        URL.revokeObjectURL(u);
+        c.toBlob((b) => b && dl(b, 'scrollread-quote-card-4k.png'), 'image/png');
+      };
+      img.src = u;
+    };
+    document.getElementById('btnExportMd').onclick = () => {
+      const md = buildObsidianMarkdown({
+        article,
+        highlights: [{ text: selectedQuote, note: document.getElementById('noteInput').value.trim() }],
+        solarTerm: term.name,
+      });
+      dl(new Blob([md], { type: 'text/markdown;charset=utf-8' }), 'scrollread-notes.md');
+    };
+
+    drawCard();
+  </script>
+</body>
+</html>
