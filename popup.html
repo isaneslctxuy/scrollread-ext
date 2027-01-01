@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>ScrollRead — 卷帙</title>
+  <link rel="stylesheet" href="./design-system/tokens.css" />
+  <link rel="stylesheet" href="./design-system/ornaments.css" />
+  <style>
+    body { width: 356px; padding: 14px; }
+    .ext-wrap { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .ext-hd { display: flex; align-items: center; justify-content: space-between; }
+    .ext-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+    .theme-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .t-btn { height: 28px; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--gf-surface); color: var(--gf-ink-soft); font-size: 12px; cursor: pointer; }
+    .t-btn.active { background: var(--gf-accent); border-color: var(--gf-accent); color: var(--gf-paper); font-weight: 600; }
+    .ext-row { display: flex; gap: 8px; }
+    .ext-status { font-size: 12px; color: var(--gf-accent); min-height: 16px; }
+  </style>
+</head>
+<body class="gf-page" data-gf-theme="moyun">
+  <div class="ext-wrap gf-song-frame">
+    <div class="ext-hd">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="gf-seal-baiwen">卷帙</span>
+        <span class="ext-title">ScrollRead</span>
+      </div>
+      <span class="gf-tag" id="tierTag">Free</span>
+    </div>
+
+    <p class="gf-muted" style="margin:0;font-size:12.5px;">宣纸护眼书卷阅读 · 朱砂批注 · 一键导出 Obsidian `.md` 与 3:4 书摘卡。</p>
+
+    <div class="theme-row" id="themeRow">
+      <button class="t-btn active" data-t="moyun" type="button">墨韵</button>
+      <button class="t-btn" data-t="qinglv" type="button">青绿</button>
+      <button class="t-btn" data-t="dunhuang" type="button">敦煌</button>
+      <button class="t-btn" data-t="qingci" type="button">青瓷</button>
+    </div>
+
+    <button class="gf-btn gf-btn--primary" id="btnOpenReader" type="button">在当前网页展开书卷模式</button>
+
+    <hr class="gf-divider-hairline" style="margin:4px 0;" />
+
+    <div class="ext-row">
+      <input class="gf-input gf-num" id="keyInput" type="text" placeholder="Creem License Key" />
+      <button class="gf-btn gf-btn--ghost" id="btnActivate" type="button">激活</button>
+    </div>
+    <div class="ext-status" id="statusMsg"></div>
+    <a class="gf-muted" href="https://www.creem.io/product/prod_1S1ychIhkXkXJ7JVIrahuX" target="_blank" rel="noopener" style="font-size:12px;">获取 ScrollRead Pro 买断版 ($15) ↗</a>
+  </div>
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>
