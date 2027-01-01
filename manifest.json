@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "ScrollRead — Xuan-Paper Reader & Quote Cards",
+  "short_name": "ScrollRead",
+  "version": "1.0.0",
+  "description": "Read any messy web article in Five-Color Xuan-Paper typography, highlight locally, export to Obsidian Markdown, and craft 3:4 quote cards.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://citeready.crismon.studio/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ScrollRead — Xuan-Paper Reader"
+  }
+}
