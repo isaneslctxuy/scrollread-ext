@@ -1,0 +1,9 @@
+{
+  "name": "scrollread-ext",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ScrollRead (卷帙) — Guofeng Five-Color Xuan-Paper Chrome/Edge Reader Mode, Obsidian Markdown Exporter & 3:4 Song-Woodblock Quote Card Generator.",
+  "scripts": {
+    "test": "node --test tests/scrollread.test.js"
+  }
+}
